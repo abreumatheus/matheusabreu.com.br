@@ -1,0 +1,53 @@
+@font-face { font-family: disctwo; src: url(font.woff) format('woff'); font-display: swap; }
+:root {
+  --work: #820ad1;        /* where I work: Nubank's purple */
+  --deep: #36045c; --slot: #3b0a60; --back: #14021f; --light: #b45cf0; --dark: #2b0449;
+  --text: #f4eafc; --dim: #e6cff7; --gold: #ffb848;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--deep); }
+body { margin: 0; min-height: 100vh; padding: 24px; background: linear-gradient(#5b0796, var(--work) 45%, var(--deep)); color: var(--text); font: 16px/24px disctwo, ui-monospace, Menlo, Consolas, monospace; }
+header, main, footer { max-width: 800px; margin: 0 auto; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font: inherit; }
+h1, h3 { font-size: 32px; line-height: 40px; }
+.dim { color: var(--dim); }
+header p:last-child { margin-top: 8px; }
+
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 0; }
+h2 { text-align: center; margin-bottom: 8px; }
+ul, #details { background: var(--back); border: 4px solid; border-color: var(--light) var(--dark) var(--dark) var(--light); }
+ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 8px; }
+li { position: relative; aspect-ratio: 1; min-width: 0; background: var(--slot); border: 2px solid; border-color: #1b022f #6a21a0 #6a21a0 #1b022f; }
+nav a { position: absolute; inset: 0; display: grid; place-items: center; outline: 2px solid transparent; }
+nav a:hover { background: #5a1590; }
+nav a:focus-visible { outline-color: var(--text); outline-offset: 2px; }
+nav a[aria-current] { background: var(--work); outline-color: var(--gold); }
+i { width: 48px; height: 48px; background-size: 300% 100%; image-rendering: pixelated; }
+[aria-current] i, a:hover i, a:focus-visible i { animation: save .9s steps(3, jump-none) infinite; }
+@keyframes save { to { background-position: 100% 0; } }
+
+#details { grid-column: 1 / -1; min-height: 280px; padding: 16px; display: grid; align-content: start; gap: 24px; }
+article { display: flex; gap: 24px; }
+article img { width: 320px; height: 240px; flex: none; object-fit: contain; background: #000; image-rendering: pixelated; }
+article p { margin-top: 12px; }
+article p.dim { margin: 0; }
+.go { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.go a { color: var(--gold); }
+.go a:hover { color: var(--text); }
+.go a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+@media (max-width: 719px) {
+  body { padding: 16px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 0; }
+  main:has(#projects [aria-current]) #links { order: 1; }        /* the details go under the card with the chosen save */
+  #details { min-height: 0; }
+  article { flex-direction: column; gap: 16px; }
+  article img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 479px) {
+  ul { gap: 4px; padding: 4px; }
+  i { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { i { animation: none !important; } }

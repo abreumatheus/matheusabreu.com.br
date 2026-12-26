@@ -1,20 +1,18 @@
-# matheusabreu
+# matheusabreu.com.br
 
-## Build Setup
+My personal site: a memory card with my projects and links on it. Plain HTML, CSS and a little JavaScript, with nothing to build. Vercel serves the `public` folder.
+
+To see it on your computer:
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+python3 -m http.server -d public
 ```
 
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+To add a project:
+
+1. In `public/index.html`, turn an empty slot into a save, and add an `article` with the same name.
+2. Draw its icon in `tools/icons.py` (three frames of 16x16) and run it.
+
+`tests/check.mjs` checks the page in Chrome, WebKit and Firefox. It needs [Playwright](https://playwright.dev).
+
+The letters are from [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper.
