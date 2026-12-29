@@ -34,6 +34,15 @@ def disc(turn):
         return 'ff9ad5' if t < 28 else '8df0ff' if t < 52 else 'dfe3f0'
     return round_icon(colour)
 
+def dvd(turn):
+    """A recordable DVD: violet, with a gold and pink shine going round."""
+    def colour(r, t):
+        t = (t - turn) % 180
+        if r < 1.3: return None
+        if r < 2.6 or r > 7.2: return '8c94ac'
+        return 'fff0a0' if t < 28 else 'ff9ad5' if t < 52 else 'a98ee8'
+    return round_icon(colour)
+
 def record(turn):
     def colour(r, t):
         if r < .9: return 'ffffff'
@@ -112,6 +121,7 @@ def quad():
 
 save('icon', 32, 32, {(x, y): c for (a, b), c in disc(100).items() for x in (2 * a, 2 * a + 1) for y in (2 * b, 2 * b + 1)})
 strip('disctwo', [disc(t) for t in (100, 160, 220)])
+strip('dvdtwo', [dvd(t) for t in (100, 160, 220)])
 strip('pspdash', [gauge(t) for t in (200, 280, 350)])
 strip('sqdecoder', [record(t) for t in (0, 120, 240)])
 strip('linkedin', [linkedin(s) for s in (-9, 8, 18)])

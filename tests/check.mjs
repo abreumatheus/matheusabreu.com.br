@@ -59,7 +59,7 @@ p = await open();
 const at = () => p.evaluate(() => document.activeElement.hash);
 await p.focus('[href="#disctwo"]');
 await p.keyboard.press('ArrowLeft'); assert.equal(await at(), '#disctwo');
-await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); assert.equal(await at(), '#sqdecoder');
+await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); assert.equal(await at(), '#sqdecoder');
 await p.keyboard.press('ArrowRight'); assert.equal(await at(), '#linkedin');
 await p.keyboard.press('Enter'); assert.equal(await shown(p), 'linkedin');
 
@@ -97,7 +97,7 @@ await Promise.all([320, 390, 480, 600, 719, 720, 1100, 1920].map(async width => 
 
 // without scripts everything is listed; with less motion nothing moves
 p = await open({ javaScriptEnabled: false });
-assert.equal(await shown(p).catch(() => 'no scripts'), await p.locator('article:visible').count() === 7 ? 'disctwo,pspdash,sqdecoder,linkedin,github,instagram,tip' : 'some hidden');
+assert.equal(await shown(p).catch(() => 'no scripts'), await p.locator('article:visible').count() === 8 ? 'disctwo,dvdtwo,pspdash,sqdecoder,linkedin,github,instagram,tip' : 'some hidden');
 const moves = q => q.$eval('[aria-current] i', e => getComputedStyle(e).animationName);
 assert.equal(await moves(await open()), 'save');
 assert.equal(await moves(await open({ reducedMotion: 'reduce' })), 'none');
